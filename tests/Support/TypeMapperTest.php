@@ -1,9 +1,9 @@
 <?php
 
-namespace Spinen\Geometry\Support;
+namespace Caoimhinjones\Geometry\Support;
 
+use Caoimhinjones\Geometry\TestCase;
 use InvalidArgumentException;
-use Spinen\Geometry\TestCase;
 
 class TypeMapperTest extends TestCase
 {
@@ -12,11 +12,11 @@ class TypeMapperTest extends TestCase
      */
     protected $mapper;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
-        $this->mapper = new TypeMapper();
+        $this->mapper = new TypeMapper;
     }
 
     /**

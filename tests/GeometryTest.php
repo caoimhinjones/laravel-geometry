@@ -1,21 +1,21 @@
 <?php
 
-namespace Spinen\Geometry;
+namespace Caoimhinjones\Geometry;
 
+use Caoimhinjones\Geometry\Geometries\LineString;
+use Caoimhinjones\Geometry\Geometries\MultiLineString;
+use Caoimhinjones\Geometry\Geometries\MultiPoint;
+use Caoimhinjones\Geometry\Geometries\MultiPolygon;
+use Caoimhinjones\Geometry\Geometries\Point;
+use Caoimhinjones\Geometry\Geometries\Polygon;
+use Caoimhinjones\Geometry\Support\GeometryProxy;
+use Caoimhinjones\Geometry\Support\TypeMapper;
 use Geometry as GlobalGeometry;
 use geoPHP;
 use Illuminate\Contracts\Foundation\Application as Laravel;
 use InvalidArgumentException;
 use Mockery;
 use RuntimeException;
-use Spinen\Geometry\Geometries\LineString;
-use Spinen\Geometry\Geometries\MultiLineString;
-use Spinen\Geometry\Geometries\MultiPoint;
-use Spinen\Geometry\Geometries\MultiPolygon;
-use Spinen\Geometry\Geometries\Point;
-use Spinen\Geometry\Geometries\Polygon;
-use Spinen\Geometry\Support\GeometryProxy;
-use Spinen\Geometry\Support\TypeMapper;
 
 class GeometryTest extends TestCase
 {
@@ -34,7 +34,7 @@ class GeometryTest extends TestCase
      */
     protected $mapper_mock;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -60,7 +60,7 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_calls_load_on_geoPHP_with_the_correct_type_for_the_dynamic_parse_methods()
+    public function it_calls_load_on_geo_ph_p_with_the_correct_type_for_the_dynamic_parse_methods()
     {
         $types = [
             'Ewkb' => 'ewkb',
@@ -76,21 +76,21 @@ class GeometryTest extends TestCase
             'Wkt' => 'wkt',
         ];
 
-        $polygon = new \Polygon();
+        $polygon = new \Polygon;
 
         foreach ($types as $method => $type) {
             $this->geo_php_mock->shouldReceive('load')
-                               ->once()
-                               ->withArgs([
-                                   'data',
-                                   $type,
-                               ])
-                               ->andReturn($polygon);
+                ->once()
+                ->withArgs([
+                    'data',
+                    $type,
+                ])
+                ->andReturn($polygon);
 
             $this->mapper_mock->shouldReceive('map')
-                              ->once()
-                              ->with($method)
-                              ->andReturn($type);
+                ->once()
+                ->with($method)
+                ->andReturn($type);
 
             $this->geometry->{'parse'.$method}('data');
         }
@@ -101,16 +101,16 @@ class GeometryTest extends TestCase
      */
     public function it_parses_data_without_a_type()
     {
-        $polygon = new \Polygon();
+        $polygon = new \Polygon;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->with('data')
-                           ->andReturn($polygon);
+            ->once()
+            ->with('data')
+            ->andReturn($polygon);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->never()
-                          ->withAnyArgs();
+            ->never()
+            ->withAnyArgs();
 
         $this->geometry->parse('data');
     }
@@ -124,31 +124,31 @@ class GeometryTest extends TestCase
 
         $this->geometry = new Geometry($this->geo_php_mock, $this->mapper_mock, $laravel_mock);
 
-        $polygon = new \Polygon();
+        $polygon = new \Polygon;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($polygon);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($polygon);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $laravel_mock->shouldReceive('make')
-                     ->once()
-                     ->withArgs([
-                         'Spinen\Geometry\Geometries\Polygon',
-                         [
-                             'geometry' => $polygon,
-                             'mapper' => $this->mapper_mock,
-                         ],
-                     ])
-                     ->andReturn(new GeometryProxy($polygon, $this->mapper_mock));
+            ->once()
+            ->withArgs([
+                'Caoimhinjones\Geometry\Geometries\Polygon',
+                [
+                    'geometry' => $polygon,
+                    'mapper' => $this->mapper_mock,
+                ],
+            ])
+            ->andReturn(new GeometryProxy($polygon, $this->mapper_mock));
 
         $this->geometry->parseWkt('data');
     }
@@ -156,22 +156,22 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_returns_the_wrapped_linestring_class_for_geoPHPs_linestring()
+    public function it_returns_the_wrapped_linestring_class_for_geo_ph_ps_linestring()
     {
-        $geometry = new \LineString();
+        $geometry = new \LineString;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($geometry);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($geometry);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->assertInstanceOf(LineString::class, $this->geometry->parseWkt('data'));
     }
@@ -179,22 +179,22 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_returns_the_wrapped_multilinestring_class_for_geoPHPs_multilinestring()
+    public function it_returns_the_wrapped_multilinestring_class_for_geo_ph_ps_multilinestring()
     {
-        $geometry = new \MultiLineString();
+        $geometry = new \MultiLineString;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($geometry);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($geometry);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->assertInstanceOf(MultiLineString::class, $this->geometry->parseWkt('data'));
     }
@@ -202,22 +202,22 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_returns_the_wrapped_multipoint_class_for_geoPHPs_multipoint()
+    public function it_returns_the_wrapped_multipoint_class_for_geo_ph_ps_multipoint()
     {
-        $geometry = new \MultiPoint();
+        $geometry = new \MultiPoint;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($geometry);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($geometry);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->assertInstanceOf(MultiPoint::class, $this->geometry->parseWkt('data'));
     }
@@ -225,22 +225,22 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_returns_the_wrapped_multipolygon_class_for_geoPHPs_multipolygon()
+    public function it_returns_the_wrapped_multipolygon_class_for_geo_ph_ps_multipolygon()
     {
-        $geometry = new \MultiPolygon();
+        $geometry = new \MultiPolygon;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($geometry);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($geometry);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->assertInstanceOf(MultiPolygon::class, $this->geometry->parseWkt('data'));
     }
@@ -248,22 +248,22 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_returns_the_wrapped_polygon_class_for_geoPHPs_polygon()
+    public function it_returns_the_wrapped_polygon_class_for_geo_ph_ps_polygon()
     {
-        $geometry = new \Polygon();
+        $geometry = new \Polygon;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($geometry);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($geometry);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->assertInstanceOf(Polygon::class, $this->geometry->parseWkt('data'));
     }
@@ -271,22 +271,22 @@ class GeometryTest extends TestCase
     /**
      * @test
      */
-    public function it_returns_the_wrapped_point_class_for_geoPHPs_point()
+    public function it_returns_the_wrapped_point_class_for_geo_ph_ps_point()
     {
-        $geometry = new \Point();
+        $geometry = new \Point;
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'data',
-                               'wkt',
-                           ])
-                           ->andReturn($geometry);
+            ->once()
+            ->withArgs([
+                'data',
+                'wkt',
+            ])
+            ->andReturn($geometry);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->assertInstanceOf(Point::class, $this->geometry->parseWkt('data'));
     }
@@ -297,7 +297,7 @@ class GeometryTest extends TestCase
     public function it_raises_exception_for_undefined_method()
     {
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Call to undefined method Spinen\Geometry\Geometry::invalidMethod().');
+        $this->expectExceptionMessage('Call to undefined method Caoimhinjones\Geometry\Geometry::invalidMethod().');
 
         $this->geometry->invalidMethod('data');
     }
@@ -310,17 +310,17 @@ class GeometryTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         $this->geo_php_mock->shouldReceive('load')
-                           ->once()
-                           ->withArgs([
-                               'invalid',
-                               'wkt',
-                           ])
-                           ->andReturnNull();
+            ->once()
+            ->withArgs([
+                'invalid',
+                'wkt',
+            ])
+            ->andReturnNull();
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Wkt')
-                          ->andReturn('wkt');
+            ->once()
+            ->with('Wkt')
+            ->andReturn('wkt');
 
         $this->geometry->parseWkt('invalid');
     }

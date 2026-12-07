@@ -1,8 +1,8 @@
 <?php
 
-namespace Spinen\Geometry\Stubs;
+namespace Caoimhinjones\Geometry\Stubs;
 
-use Spinen\Geometry\GeometryFacade;
+use Caoimhinjones\Geometry\GeometryFacade;
 
 /**
  * Class GeometryFacadeStub

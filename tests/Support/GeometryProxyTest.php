@@ -1,11 +1,11 @@
 <?php
 
-namespace Spinen\Geometry\Support;
+namespace Caoimhinjones\Geometry\Support;
 
+use Caoimhinjones\Geometry\TestCase;
 use Geometry as GlobalGeometry;
 use Mockery;
 use RuntimeException;
-use Spinen\Geometry\TestCase;
 
 class GeometryProxyTest extends TestCase
 {
@@ -24,7 +24,7 @@ class GeometryProxyTest extends TestCase
      */
     protected $mapper_mock;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -51,7 +51,7 @@ class GeometryProxyTest extends TestCase
     /**
      * @test
      */
-    public function it_calls_count_on_geoPHP_geometry_with_the_correct_type_for_the_dynamic_to_methods()
+    public function it_calls_count_on_geo_ph_p_geometry_with_the_correct_type_for_the_dynamic_to_methods()
     {
         $types = [
             'Ewkb' => 'ewkb',
@@ -69,14 +69,14 @@ class GeometryProxyTest extends TestCase
 
         foreach ($types as $method => $type) {
             $this->geometry_mock->shouldReceive('out')
-                                ->once()
-                                ->with($type)
-                                ->andReturn('converted geometry');
+                ->once()
+                ->with($type)
+                ->andReturn('converted geometry');
 
             $this->mapper_mock->shouldReceive('map')
-                              ->once()
-                              ->with($method)
-                              ->andReturn($type);
+                ->once()
+                ->with($method)
+                ->andReturn($type);
 
             $this->geometry_proxy->{'to'.$method}();
         }
@@ -90,9 +90,9 @@ class GeometryProxyTest extends TestCase
         $results = 'results';
 
         $this->geometry_mock->shouldReceive('proxiedMethod')
-                            ->once()
-                            ->withNoArgs()
-                            ->andReturn($results);
+            ->once()
+            ->withNoArgs()
+            ->andReturn($results);
 
         $this->assertEquals($results, $this->geometry_proxy->proxiedMethod());
     }
@@ -105,9 +105,9 @@ class GeometryProxyTest extends TestCase
         $results = 'results';
 
         $this->geometry_mock->shouldReceive('proxiedMethod')
-                            ->once()
-                            ->with(GlobalGeometry::class)
-                            ->andReturn($results);
+            ->once()
+            ->with(GlobalGeometry::class)
+            ->andReturn($results);
 
         $this->assertEquals($results, $this->geometry_proxy->proxiedMethod($this->geometry_proxy));
     }
@@ -119,7 +119,7 @@ class GeometryProxyTest extends TestCase
     {
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(
-            'Call to undefined method Spinen\Geometry\Support\GeometryProxy::invalidMethod().'
+            'Call to undefined method Caoimhinjones\Geometry\Support\GeometryProxy::invalidMethod().'
         );
 
         $this->geometry_proxy->invalidMethod();
@@ -133,14 +133,14 @@ class GeometryProxyTest extends TestCase
         $json = '{"first":"value","second":"another"}';
 
         $this->geometry_mock->shouldReceive('out')
-                            ->once()
-                            ->with('json')
-                            ->andReturn($json);
+            ->once()
+            ->with('json')
+            ->andReturn($json);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Json')
-                          ->andReturn('json');
+            ->once()
+            ->with('Json')
+            ->andReturn('json');
 
         $this->assertEquals($json, (string) $this->geometry_proxy);
     }
@@ -151,14 +151,14 @@ class GeometryProxyTest extends TestCase
     public function it_returns_a_cached_array()
     {
         $this->geometry_mock->shouldReceive('out')
-                            ->once()
-                            ->with('json')
-                            ->andReturn('{}');
+            ->once()
+            ->with('json')
+            ->andReturn('{}');
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Json')
-                          ->andReturn('json');
+            ->once()
+            ->with('Json')
+            ->andReturn('json');
 
         $this->assertTrue(is_array($this->geometry_proxy->toArray()));
 
@@ -172,14 +172,14 @@ class GeometryProxyTest extends TestCase
     public function it_exposes_the_geometry_properties_as_its_own()
     {
         $this->geometry_mock->shouldReceive('out')
-                            ->once()
-                            ->with('json')
-                            ->andReturn('{"first":"value","second":"another"}');
+            ->once()
+            ->with('json')
+            ->andReturn('{"first":"value","second":"another"}');
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Json')
-                          ->andReturn('json');
+            ->once()
+            ->with('Json')
+            ->andReturn('json');
 
         $this->assertEquals('value', $this->geometry_proxy->first);
 
@@ -194,14 +194,14 @@ class GeometryProxyTest extends TestCase
         $this->expectException(RuntimeException::class);
 
         $this->geometry_mock->shouldReceive('out')
-                            ->once()
-                            ->with('json')
-                            ->andReturn('{"first":"value","second":"another"}');
+            ->once()
+            ->with('json')
+            ->andReturn('{"first":"value","second":"another"}');
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Json')
-                          ->andReturn('json');
+            ->once()
+            ->with('Json')
+            ->andReturn('json');
 
         $this->geometry_proxy->missing;
     }
@@ -225,14 +225,14 @@ class GeometryProxyTest extends TestCase
         $low_limit = $known_acres * (1 - $error);
 
         $this->geometry_mock->shouldReceive('out')
-                            ->once()
-                            ->with('json')
-                            ->andReturn($json);
+            ->once()
+            ->with('json')
+            ->andReturn($json);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Json')
-                          ->andReturn('json');
+            ->once()
+            ->with('Json')
+            ->andReturn('json');
 
         $acres = $this->geometry_proxy->acres;
 
@@ -258,14 +258,14 @@ class GeometryProxyTest extends TestCase
         $json = '{"type":"Polygon","coordinates":[[[-83.737335814824,32.800152813394],[-83.737339484336,32.800608527036]]]}';
 
         $this->geometry_mock->shouldReceive('out')
-                            ->once()
-                            ->with('json')
-                            ->andReturn($json);
+            ->once()
+            ->with('json')
+            ->andReturn($json);
 
         $this->mapper_mock->shouldReceive('map')
-                          ->once()
-                          ->with('Json')
-                          ->andReturn('json');
+            ->once()
+            ->with('Json')
+            ->andReturn('json');
 
         $this->assertEquals(0, $this->geometry_proxy->acres);
     }
@@ -281,19 +281,19 @@ class GeometryProxyTest extends TestCase
 
 function method_exists($object, $method_name)
 {
-    if ('proxiedMethod' === $method_name) {
+    if ($method_name === 'proxiedMethod') {
         return true;
     }
 
-    if ('getAcres' === $method_name) {
+    if ($method_name === 'getAcres') {
         return true;
     }
 
-    if ('getRawGeometry' === $method_name) {
+    if ($method_name === 'getRawGeometry') {
         return true;
     }
 
-    if ('getSquareMeters' === $method_name) {
+    if ($method_name === 'getSquareMeters') {
         return true;
     }
 }

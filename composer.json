@@ -1,12 +1,11 @@
 {
-    "name": "spinen/laravel-geometry",
+    "name": "caoimhinjones/laravel-geometry",
     "description": "Wrapper over the geoPHP Class to make it integrate with Laravel better.",
     "keywords": [
         "geometry",
         "geoPHP",
         "laravel",
-        "library",
-        "spinen"
+        "library"
     ],
     "license": "MIT",
     "authors": [
@@ -34,21 +33,21 @@
     },
     "autoload": {
         "psr-4": {
-            "Spinen\\Geometry\\": "src"
+            "Caoimhinjones\\Geometry\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Spinen\\Geometry\\": "tests"
+            "Caoimhinjones\\Geometry\\": "tests"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Spinen\\Geometry\\GeometryServiceProvider"
+                "Caoimhinjones\\Geometry\\GeometryServiceProvider"
             ],
             "aliases": {
-                "Geo": "Spinen\\Geometry\\GeometryFacade"
+                "Geo": "Caoimhinjones\\Geometry\\GeometryFacade"
             }
         }
     },

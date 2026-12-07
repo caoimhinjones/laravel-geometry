@@ -1,8 +1,8 @@
 <?php
 
-namespace Spinen\Geometry;
+namespace Caoimhinjones\Geometry;
 
-use Spinen\Geometry\Stubs\GeometryFacadeStub;
+use Caoimhinjones\Geometry\Stubs\GeometryFacadeStub;
 
 class GeometryFacadeTest extends TestCase
 {
@@ -11,13 +11,13 @@ class GeometryFacadeTest extends TestCase
      */
     protected $facade;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
         $this->setUpMocks();
 
-        $this->facade = new GeometryFacade();
+        $this->facade = new GeometryFacade;
     }
 
     private function setUpMocks()
@@ -38,7 +38,7 @@ class GeometryFacadeTest extends TestCase
      */
     public function it_returns_the_correct_aliase_for_the_facade()
     {
-        $facade_stub = new GeometryFacadeStub();
+        $facade_stub = new GeometryFacadeStub;
 
         $this->assertEquals('geometry', $facade_stub->publicGetFacadeAccessor());
     }

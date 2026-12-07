@@ -1,39 +1,13 @@
-# SPINEN's Laravel Geometry
+# Laravel Geometry
 
-[![Latest Stable Version](https://poser.pugx.org/spinen/laravel-geometry/v/stable)](https://packagist.org/packages/spinen/laravel-geometry)
-[![Total Downloads](https://poser.pugx.org/spinen/laravel-geometry/downloads)](https://packagist.org/packages/spinen/laravel-geometry)
-[![Latest Unstable Version](https://poser.pugx.org/spinen/laravel-geometry/v/unstable)](https://packagist.org/packages/spinen/laravel-geometry)
-[![License](https://poser.pugx.org/spinen/laravel-geometry/license)](https://packagist.org/packages/spinen/laravel-geometry)
-
-Wrapper over the geoPHP Class to make it integrate with Laravel better.
-
-## Build Status
-
-| Branch | Status | Coverage | Code Quality |
-| ------ | :----: | :------: | :----------: |
-| Develop | [![Build Status](https://github.com/spinen/laravel-geometry/workflows/CI/badge.svg?branch=develop)](https://github.com/spinen/laravel-geometry/workflows/CI/badge.svg?branch=develop) | [![Code Coverage](https://scrutinizer-ci.com/g/spinen/laravel-geometry/badges/coverage.png?b=develop)](https://scrutinizer-ci.com/g/spinen/laravel-geometry/?branch=develop) | [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/spinen/laravel-geometry/badges/quality-score.png?b=develop)](https://scrutinizer-ci.com/g/spinen/laravel-geometry/?branch=develop) |
-| Master | [![Build Status](https://github.com/spinen/laravel-geometry/workflows/CI/badge.svg?branch=master)](https://github.com/spinen/laravel-geometry/workflows/CI/badge.svg?branch=master) | [![Code Coverage](https://scrutinizer-ci.com/g/spinen/laravel-geometry/badges/coverage.png?b=master)](https://scrutinizer-ci.com/g/spinen/laravel-geometry/?branch=master) | [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/spinen/laravel-geometry/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/spinen/laravel-geometry/?branch=master) |
-
-***
-
-## Prerequisite
-
-### NOTES
-
-#### 1) If you need to use < php7.2, please stay with version 1.x
-
-#### 2) Aside from Laravel >= 5.5, the package below is required
-
-* [phayes/geophp](https://github.com/phayes/geoPHP)
-
-***
+Based on SPINEN's Laravel Geometry (geoPHP Wrapper).
 
 ## Install
 
 Install Geometry:
 
 ```bash
-    $ composer require spinen/laravel-geometry
+    $ composer require caoimhinjones/laravel-geometry
 ```
 
 The package uses the auto registration feature.
@@ -56,7 +30,7 @@ The Geometry Class exposes parseType methods where "Type" is StudlyCase of the g
 * parseWkb($geometry)
 * parseWkt($geometry)
 
-The geometries are wrapped in a `Spinen\Geometry\Geometries` namespace with a little sugar to be able to do
+The geometries are wrapped in a `Caoimhinjones\Geometry\Geometries` namespace with a little sugar to be able to do
 
 * toEwkb()
 * toEwkt()
@@ -89,8 +63,8 @@ $points = [[1,1], [2,2], [3,2], [3,4]];
 $geoJson = '{"type":"Polygon", "coordinates":[' . json_encode($points) . ']}';
 
 $geo = new geoPHP();
-$mapper = new Spinen\Geometry\Support\TypeMapper();
-$geometry = new Spinen\Geometry\Geometry($geo, $mapper);
+$mapper = new Caoimhinjones\Geometry\Support\TypeMapper();
+$geometry = new Caoimhinjones\Geometry\Geometry($geo, $mapper);
 
 $collection = $geometry->parseGeoJson($geoJson); // see above for more parse options
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Spinen\Geometry\Support;
+namespace Caoimhinjones\Geometry\Support;
 
 use InvalidArgumentException;
 

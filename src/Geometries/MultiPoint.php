@@ -1,12 +1,10 @@
 <?php
 
-namespace Spinen\Geometry\Geometries;
+namespace Caoimhinjones\Geometry\Geometries;
 
-use Spinen\Geometry\Support\GeometryProxy;
+use Caoimhinjones\Geometry\Support\GeometryProxy;
 
 /**
  * Class MultiPoint
  */
-class MultiPoint extends GeometryProxy
-{
-}
+class MultiPoint extends GeometryProxy {}

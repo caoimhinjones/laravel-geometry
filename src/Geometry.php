@@ -1,15 +1,15 @@
 <?php
 
-namespace Spinen\Geometry;
+namespace Caoimhinjones\Geometry;
 
+use Caoimhinjones\Geometry\Support\GeometryProxy;
+use Caoimhinjones\Geometry\Support\TypeMapper;
 use Exception;
 use Geometry as GlobalGeometry;
 use geoPHP;
 use Illuminate\Contracts\Foundation\Application;
 use InvalidArgumentException;
 use RuntimeException;
-use Spinen\Geometry\Support\GeometryProxy;
-use Spinen\Geometry\Support\TypeMapper;
 
 /**
  * Class Geometry
@@ -63,7 +63,7 @@ class Geometry
     public function __call(string $name, array $arguments): mixed
     {
         // Sugar to make parse<Format>() work
-        if (preg_match('/^parse([A-Z][A-z]*)/u', $name, $parts) && 1 === count($arguments)) {
+        if (preg_match('/^parse([A-Z][A-z]*)/u', $name, $parts) && count($arguments) === 1) {
             return $this->parse($arguments[0], $parts[1]);
         }
 

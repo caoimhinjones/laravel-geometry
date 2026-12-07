@@ -1,10 +1,10 @@
 <?php
 
-namespace Spinen\Geometry;
+namespace Caoimhinjones\Geometry;
 
+use Caoimhinjones\Geometry\Support\TypeMapper;
 use geoPHP;
 use Illuminate\Support\ServiceProvider;
-use Spinen\Geometry\Support\TypeMapper;
 
 /**
  * Class GeometryServiceProvider
@@ -29,7 +29,7 @@ class GeometryServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->singleton('geometry', function ($app) {
-            return $app->make(Geometry::class, ['geometry' => new geoPHP(), 'mapper' => new TypeMapper(), 'app' => $app]);
+            return $app->make(Geometry::class, ['geometry' => new geoPHP, 'mapper' => new TypeMapper, 'app' => $app]);
         });
     }
 }

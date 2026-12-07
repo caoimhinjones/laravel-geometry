@@ -1,6 +1,6 @@
 <?php
 
-namespace Spinen\Geometry\Support;
+namespace Caoimhinjones\Geometry\Support;
 
 use Geometry as GlobalGeometry;
 use Illuminate\Support\Str;
@@ -71,7 +71,7 @@ class GeometryProxy
     public function __call(string $name, array $arguments)
     {
         // Sugar to make to<Format>() work
-        if (preg_match('/^to([A-Z][A-z]*)/u', $name, $parts) && 0 === count($arguments)) {
+        if (preg_match('/^to([A-Z][A-z]*)/u', $name, $parts) && count($arguments) === 0) {
             return $this->geometry->out($this->mapper->map($parts[1]));
         }
 

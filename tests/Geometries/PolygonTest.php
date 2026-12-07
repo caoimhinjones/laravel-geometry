@@ -1,11 +1,11 @@
 <?php
 
-namespace Spinen\Geometry\Geometries;
+namespace Caoimhinjones\Geometry\Geometries;
 
+use Caoimhinjones\Geometry\Support\TypeMapper;
+use Caoimhinjones\Geometry\TestCase;
 use Geometry as GlobalGeometry;
 use Mockery;
-use Spinen\Geometry\Support\TypeMapper;
-use Spinen\Geometry\TestCase;
 
 class PolygonTest extends TestCase
 {
@@ -24,7 +24,7 @@ class PolygonTest extends TestCase
      */
     protected $mapper_mock;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 

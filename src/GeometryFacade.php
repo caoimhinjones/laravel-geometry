@@ -1,6 +1,6 @@
 <?php
 
-namespace Spinen\Geometry;
+namespace Caoimhinjones\Geometry;
 
 use Illuminate\Support\Facades\Facade;
 

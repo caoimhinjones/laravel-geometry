@@ -1,12 +1,10 @@
 <?php
 
-namespace Spinen\Geometry\Geometries;
+namespace Caoimhinjones\Geometry\Geometries;
 
-use Spinen\Geometry\Support\GeometryProxy;
+use Caoimhinjones\Geometry\Support\GeometryProxy;
 
 /**
  * Class LineString
  */
-class LineString extends GeometryProxy
-{
-}
+class LineString extends GeometryProxy {}

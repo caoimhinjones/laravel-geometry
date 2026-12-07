@@ -1,12 +1,10 @@
 <?php
 
-namespace Spinen\Geometry\Geometries;
+namespace Caoimhinjones\Geometry\Geometries;
 
-use Spinen\Geometry\Support\GeometryProxy;
+use Caoimhinjones\Geometry\Support\GeometryProxy;
 
 /**
  * Class Point
  */
-class Point extends GeometryProxy
-{
-}
+class Point extends GeometryProxy {}
